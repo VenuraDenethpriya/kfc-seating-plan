@@ -1,0 +1,233 @@
+{
+  "draft": true,
+  "sessions": [
+    {
+      "id": "day1",
+      "tab": "19 Apr",
+      "name": "Guest arrival",
+      "date": "2027-04-19",
+      "items": [
+        {
+          "time": "16:00",
+          "title": "Registration opens",
+          "text": "Collect your badge at the desk in the foyer.",
+          "img": "day1-reg"
+        },
+        {
+          "time": "17:00",
+          "title": "Photos at the backdrop",
+          "text": "Step in with your market team.",
+          "img": "day1-backdrop-1"
+        },
+        {
+          "time": "18:00",
+          "title": "Meet and mingle",
+          "text": "Cocktail tables in the foyer.",
+          "img": "day1-seating"
+        }
+      ]
+    },
+    {
+      "id": "conf",
+      "tab": "20 Apr, day",
+      "name": "Conference",
+      "date": "2027-04-20",
+      "items": [
+        {
+          "time": "08:30",
+          "title": "Doors open",
+          "text": "Try the claw machine for RGM FEST prizes.",
+          "img": "conf-claw"
+        },
+        {
+          "time": "09:30",
+          "title": "Conference begins",
+          "text": "Take your seat in the ballroom.",
+          "img": "conf-stage"
+        },
+        {
+          "time": "11:00",
+          "title": "Break and Build the Colonel",
+          "text": "Add your red or black ball to the peg wall.",
+          "img": "conf-colonel"
+        },
+        {
+          "time": "11:30",
+          "title": "Conference continues",
+          "text": "Back in the ballroom."
+        },
+        {
+          "time": "13:30",
+          "title": "Conference closes",
+          "text": "Time to get ready for the gala."
+        }
+      ]
+    },
+    {
+      "id": "gala",
+      "tab": "20 Apr, night",
+      "name": "Gala night",
+      "date": "2027-04-20",
+      "items": [
+        {
+          "time": "19:00",
+          "title": "Drum the Bucket",
+          "text": "Drum for your glass at the champagne wall.",
+          "img": "gala-champagne",
+          "place": "champagne"
+        },
+        {
+          "time": "19:20",
+          "title": "Gold photo booth",
+          "text": "Get your picture in the golden bucket.",
+          "img": "gala-photobooth",
+          "place": "photobooth"
+        },
+        {
+          "time": "19:45",
+          "title": "Through the star tunnel",
+          "text": "Doors open. Find your table.",
+          "img": "gala-tunnel",
+          "place": "tunnel"
+        },
+        {
+          "time": "20:15",
+          "title": "Welcome on stage",
+          "text": "The evening begins.",
+          "img": "gala-stage",
+          "place": "stage"
+        },
+        {
+          "time": "20:30",
+          "title": "Gala dinner",
+          "text": "Dinner is served at your table.",
+          "img": "gala-seating"
+        },
+        {
+          "time": "21:30",
+          "title": "Live entertainment",
+          "text": "Stay for the show."
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "champagne",
+      "name": "Champagne wall",
+      "short": "Drum the bucket for your glass",
+      "text": "Drum the KFC bucket and your glass of champagne appears through the red curtains.",
+      "img": "p-champagne",
+      "at": [
+        6.3,
+        -3.45
+      ],
+      "icon": "glass"
+    },
+    {
+      "id": "photobooth",
+      "name": "Gold photo booth",
+      "short": "Step into the golden bucket",
+      "text": "Stand inside the glowing gold frame for your RGM FEST 2027 picture.",
+      "img": "p-photobooth",
+      "at": [
+        6.1,
+        -11.3
+      ],
+      "icon": "camera"
+    },
+    {
+      "id": "mascots",
+      "name": "Chicken mascot wall",
+      "short": "Strike a pose with the crew",
+      "text": "Three mascots in white suits are waiting on the red carpet.",
+      "img": "p-mascots",
+      "at": [
+        -4.6,
+        -12
+      ],
+      "icon": "spark"
+    },
+    {
+      "id": "tunnel",
+      "name": "Star tunnel",
+      "short": "Your way into the ballroom",
+      "text": "Walk the red carpet through a Bucketverse full of stars. Your table is on the other side.",
+      "img": "p-tunnel",
+      "at": [
+        8.2,
+        -19.1
+      ],
+      "icon": "star"
+    },
+    {
+      "id": "stage",
+      "name": "Stage",
+      "short": "Where the night happens",
+      "text": "The black stage under the lit gold arch, at the front of the ballroom.",
+      "img": "p-stage",
+      "at": [
+        41.1,
+        -9.8
+      ],
+      "icon": "spark"
+    }
+  ],
+  "menu": {
+    "draft": true,
+    "courses": [
+      {
+        "name": "To start",
+        "items": [
+          {
+            "name": "Smoked aubergine and tahini",
+            "text": "Pomegranate, mint, warm flatbread",
+            "veg": true
+          },
+          {
+            "name": "Citrus-cured salmon",
+            "text": "Fennel, dill, lemon cream"
+          },
+          {
+            "name": "Roast tomato soup",
+            "text": "Basil oil, sourdough crisp",
+            "veg": true
+          }
+        ]
+      },
+      {
+        "name": "Main",
+        "items": [
+          {
+            "name": "Herb-roasted chicken",
+            "text": "Saffron potato, glazed carrots, pan jus"
+          },
+          {
+            "name": "Slow-cooked lamb shoulder",
+            "text": "Freekeh, almonds, spiced gravy"
+          },
+          {
+            "name": "Wild mushroom risotto",
+            "text": "Thyme, lemon, crisp shallots",
+            "veg": true
+          }
+        ]
+      },
+      {
+        "name": "Dessert",
+        "items": [
+          {
+            "name": "Golden bucket",
+            "text": "Dark chocolate shell, honey mousse",
+            "veg": true
+          },
+          {
+            "name": "Date and cardamom cake",
+            "text": "Warm toffee, vanilla ice cream",
+            "veg": true
+          }
+        ]
+      }
+    ]
+  }
+}

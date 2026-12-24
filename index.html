@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>RGM FEST 2027</title>
+    <meta name="description" content="Your guide to RGM FEST 2027: your table, the map and the agenda." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="RGM FEST" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/app-192.png" />
+    <link rel="apple-touch-icon" href="assets/app-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <clipPath id="bucket" clipPathUnits="objectBoundingBox">
+          <path d="M.004 .1Q0 .06 .06 .045Q.5 -.045 .94 .045Q1 .06 .996 .1L.868 .93Q.855 .975 .8 .982Q.5 1.018 .2 .982Q.145 .975 .132 .93Z" />
+        </clipPath>
+        <linearGradient id="foil" x1="0" y1="0" x2=".25" y2="1">
+          <stop offset=".05" stop-color="#ffdf6b" />
+          <stop offset=".5" stop-color="#f3bd2e" />
+          <stop offset="1" stop-color="#d99a16" />
+        </linearGradient>
+      </defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 6.200Q12 3.400 20 6.200L17.900 19Q12 21 6.100 19Z" /><path d="M4.900 11.500Q9 9.500 12.200 11.200T19 11" /></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s6.800-6.100 6.800-11.200a6.800 6.800 0 0 0-13.600 0C5.200 14.900 12 21 12 21Z" /><circle cx="12" cy="9.800" r="2.300" /></symbol>
+      <symbol id="i-agenda" viewBox="0 0 24 24"><path d="M8 3c-6 5 7 6 1 11.500S8 21 8 21" /><path d="M14 5h6M15 12h5M13 19h7" /></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M7 3v18M4 3v4.500a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2.500 0-3-2-3-5s1-6 3-6Z" /></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4Z" /><circle cx="12" cy="13.200" r="3.300" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500" /><path d="m15.500 15.500 5 5" /></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="i-glass" viewBox="0 0 24 24"><path d="M8.500 3h7l-.6 7a2.900 2.900 0 0 1-5.800 0ZM12 13v7.500M8.500 20.500h7" /></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.500 2.600 5.500 6 .8-4.400 4.200 1.100 6L12 17.100 6.700 20l1.100-6-4.400-4.200 6-.8Z" /></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.8 5.500 3.500 8.200 9 9-5.500.8-8.200 3.500-9 9-.8-5.500-3.500-8.200-9-9 5.500-.8 8.200-3.500 9-9Z" /></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 8 12 3.500 16.500 8M5 13v7.500h14V13" /></symbol>
+    </svg>
+
+    <div class="app" id="app">
+      <canvas id="stars" aria-hidden="true"></canvas>
+
+      <section class="welcome" id="welcome" hidden>
+        <div class="badge"><img src="assets/badge.webp" alt="RGM FEST 2027" /></div>
+        <h1>Find your place in the Bucketverse</h1>
+        <p>Gala night, 20 April 2027</p>
+        <button class="ask" type="button" data-do="search"><svg class="i"><use href="#i-search" /></svg>What’s your name?</button>
+        <button class="text" type="button" data-do="look">Look around first</button>
+        <div class="horizon" aria-hidden="true"></div>
+      </section>
+
+      <main id="tabs" hidden>
+        <section class="screen" id="s-home" aria-label="Home"></section>
+
+        <section class="screen" id="s-map" aria-label="Map">
+          <div class="mapview" id="mapview">
+            <svg id="plan" role="group" aria-label="Map of the foyer and ballroom"><g id="world"></g></svg>
+          </div>
+          <header class="maphead">
+            <h1>Map</h1>
+            <div class="chips" id="chips"></div>
+          </header>
+          <div class="zoom">
+            <button type="button" data-zoom="1.5" aria-label="Zoom in"><svg class="i"><use href="#i-plus" /></svg></button>
+            <button type="button" data-zoom="0.667" aria-label="Zoom out"><svg class="i"><use href="#i-minus" /></svg></button>
+          </div>
+        </section>
+
+        <section class="screen" id="s-agenda" aria-label="Agenda">
+          <header class="top art-b">
+            <h1>Agenda</h1>
+            <p id="adraft" hidden>Draft times, still to be confirmed.</p>
+          </header>
+          <div class="days" id="days" role="tablist" aria-label="Event sessions"></div>
+          <div id="sess" role="tabpanel"></div>
+        </section>
+
+        <section class="screen" id="s-menu" aria-label="Menu"></section>
+
+        <section class="screen" id="s-photos" aria-label="Photos">
+          <header class="top art-a">
+            <h1>Get in the bucket</h1>
+            <p>Your photo in the RGM FEST 2027 frame.</p>
+          </header>
+          <div class="shot" id="shot">
+            <canvas id="card" width="1080" height="1350" role="img" aria-label="Photo frame"></canvas>
+            <p id="shothint">Drag the photo to move it</p>
+          </div>
+          <div id="snap" class="stack">
+            <label class="btn foil"><svg class="i"><use href="#i-camera" /></svg>Take a photo<input type="file" accept="image/*" capture="user" /></label>
+            <label class="btn">Choose from my phone<input type="file" accept="image/*" /></label>
+          </div>
+          <div id="edit" class="stack" hidden>
+            <div class="days two" id="styles" role="group" aria-label="Frame">
+              <button type="button" data-style="bucket" aria-pressed="true">Golden bucket</button>
+              <button type="button" data-style="full" aria-pressed="false">Full photo</button>
+            </div>
+            <label class="range"><span>Zoom</span><input id="pz" type="range" min="1" max="3" step="0.01" value="1" /></label>
+            <button class="btn foil" type="button" id="share"><svg class="i"><use href="#i-share" /></svg>Save or share</button>
+            <button class="text" type="button" id="redo">Use another photo</button>
+          </div>
+          <div id="mine" hidden>
+            <h2>My photos</h2>
+            <div class="grid" id="grid"></div>
+            <p class="note">Kept on this phone only.</p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bar" id="bar" aria-label="Main" hidden>
+        <a href="#home"><svg class="i"><use href="#i-home" /></svg>Home</a>
+        <a href="#map"><svg class="i"><use href="#i-map" /></svg>Map</a>
+        <a href="#agenda"><svg class="i"><use href="#i-agenda" /></svg>Agenda</a>
+        <!-- off for now: Menu and Photos (also see TABS in app.js)
+        <a href="#menu"><svg class="i"><use href="#i-menu" /></svg>Menu</a>
+        <a href="#photos"><svg class="i"><use href="#i-camera" /></svg>Photos</a>
+        -->
+      </nav>
+      <div class="warp" aria-hidden="true"><p id="warptext"></p></div>
+      <p class="sr" id="live" role="status"></p>
+    </div>
+
+    <dialog class="search" id="search" aria-label="Find your table">
+      <form id="form" autocomplete="off">
+        <div class="field">
+          <svg class="i"><use href="#i-search" /></svg>
+          <input id="q" type="search" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="First or last name" aria-label="Your name" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" />
+        </div>
+        <button class="text" type="button" data-do="cancel">Cancel</button>
+      </form>
+      <div class="results">
+        <ul id="list" role="listbox" aria-label="Matching guests"></ul>
+        <p id="none" role="status"></p>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="sheet" autofocus aria-labelledby="sheet-t">
+      <div class="grip" id="grip" aria-hidden="true"></div>
+      <div id="sheetbody"></div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
