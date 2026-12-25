@@ -387,7 +387,7 @@ function drawMap() {
   };
   const pin = (p) => {
     const x = X(p.at[1]), y = Y(p.at[0]);
-    return `<g class="pin" data-p="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}"><circle cx="${x}" cy="${y}" r="12"/><svg class="i" x="${x - 7}" y="${y - 7}" width="14" height="14" style="width:14px;height:14px"><use href="#i-${p.icon}"/></svg>${p.id === "stage" ? "" : `<text class="lbl" x="${p.id === "tunnel" ? x - 51 : x}" y="${y + (p.id === "tunnel" ? -26 : 24)}">${esc(p.name.replace("Gold photo", "Photo").replace("Chicken mascot", "Mascot"))}</text>`}</g>`;
+    return `<g class="pin" data-p="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}"><circle cx="${x}" cy="${y}" r="12"/><svg class="i" x="${x - 7}" y="${y - 7}" width="14" height="14" style="width:14px;height:14px"><use href="#i-${p.icon}"/></svg></g>`;
   };
   let g = `<defs><radialGradient id="lamp" cx=".5" cy=".1" r=".95"><stop stop-color="#4a3112"/><stop offset=".55" stop-color="#221a14"/><stop offset="1" stop-color="#161416"/></radialGradient></defs><path class="floor" d="M${X(-27.6)} ${Y(43.6)}H${X(8)}V${Y(8.6)}H${X(-27.6)}Z"/>
     <path class="stage-s" d="M${X(-24.5)} ${Y(43)}H${X(5.1)}V${Y(39.5)}Q${X(-9.7)} ${Y(33.7)} ${X(-24.5)} ${Y(39.5)}Z"/>
