@@ -146,7 +146,7 @@ h2 { font-size: 23px; line-height: 1.2; font-weight: 700; }
 .dunes { position: relative; margin-top: 8px; }
 .dunes > svg { position: absolute; left: 0; top: 0; width: 44px; height: 100%; overflow: visible; pointer-events: none; }
 .dunes li { display: grid; grid-template-columns: 1fr 88px; gap: 12px; align-items: center; min-height: 116px; padding: 12px 0 12px 56px; }
-.dunes li.plain { grid-template-columns: 1fr; }
+.dunes li.plain { grid-template-columns: 1fr; min-height: 76px; }
 .dunes time { color: var(--lit); font-weight: 600; font-size: 18px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .dunes h3 { font-size: 19px; line-height: 1.22; font-weight: 600; margin-top: 2px; }
 .dunes p { color: var(--mute); font-size: 15px; line-height: 1.38; margin-top: 3px; }

@@ -1,112 +1,141 @@
 {
-  "draft": true,
+  "draft": false,
   "sessions": [
-    {
-      "id": "day1",
-      "tab": "19 Apr",
-      "name": "Guest arrival",
-      "date": "2027-04-19",
-      "items": [
-        {
-          "time": "16:00",
-          "title": "Registration opens",
-          "text": "Collect your badge at the desk in the foyer.",
-          "img": "day1-reg"
-        },
-        {
-          "time": "17:00",
-          "title": "Photos at the backdrop",
-          "text": "Step in with your market team.",
-          "img": "day1-backdrop-1"
-        },
-        {
-          "time": "18:00",
-          "title": "Meet and mingle",
-          "text": "Cocktail tables in the foyer.",
-          "img": "day1-seating"
-        }
-      ]
-    },
-    {
-      "id": "conf",
-      "tab": "20 Apr, day",
-      "name": "Conference",
-      "date": "2027-04-20",
-      "items": [
-        {
-          "time": "08:30",
-          "title": "Doors open",
-          "text": "Try the claw machine for RGM FEST prizes.",
-          "img": "conf-claw"
-        },
-        {
-          "time": "09:30",
-          "title": "Conference begins",
-          "text": "Take your seat in the ballroom.",
-          "img": "conf-stage"
-        },
-        {
-          "time": "11:00",
-          "title": "Break and Build the Colonel",
-          "text": "Add your red or black ball to the peg wall.",
-          "img": "conf-colonel"
-        },
-        {
-          "time": "11:30",
-          "title": "Conference continues",
-          "text": "Back in the ballroom."
-        },
-        {
-          "time": "13:30",
-          "title": "Conference closes",
-          "text": "Time to get ready for the gala."
-        }
-      ]
-    },
     {
       "id": "gala",
       "tab": "20 Apr, night",
-      "name": "Gala night",
+      "name": "Gala dinner",
       "date": "2027-04-20",
       "items": [
         {
+          "time": "18:30",
+          "end": "19:00",
+          "title": "Guest Reception"
+        },
+        {
           "time": "19:00",
-          "title": "Drum the Bucket",
-          "text": "Drum for your glass at the champagne wall.",
-          "img": "gala-champagne",
-          "place": "champagne"
+          "end": "19:05",
+          "title": "Opening Video"
         },
         {
-          "time": "19:20",
-          "title": "Gold photo booth",
-          "text": "Get your picture in the golden bucket.",
-          "img": "gala-photobooth",
-          "place": "photobooth"
+          "time": "19:05",
+          "end": "19:15",
+          "title": "MC Welcome"
         },
         {
-          "time": "19:45",
-          "title": "Through the star tunnel",
-          "text": "Doors open. Find your table.",
-          "img": "gala-tunnel",
-          "place": "tunnel"
+          "time": "19:15",
+          "end": "19:22",
+          "title": "Welcoming Guests"
         },
         {
-          "time": "20:15",
-          "title": "Welcome on stage",
-          "text": "The evening begins.",
-          "img": "gala-stage",
-          "place": "stage"
+          "time": "19:22",
+          "end": "19:30",
+          "title": "GMs Welcome"
         },
         {
-          "time": "20:30",
-          "title": "Gala dinner",
-          "text": "Dinner is served at your table.",
-          "img": "gala-seating"
+          "time": "19:30",
+          "end": "19:40",
+          "title": "W1 Caucasus & Türkiye"
+        },
+        {
+          "time": "19:40",
+          "end": "19:50",
+          "title": "W2 Central Asia"
+        },
+        {
+          "time": "19:50",
+          "end": "20:00",
+          "title": "Raffle Draw 1"
+        },
+        {
+          "time": "20:00",
+          "end": "20:10",
+          "title": "W3 Pakistan & Uzbekistan"
+        },
+        {
+          "time": "20:10",
+          "end": "20:20",
+          "title": "W4 Levant & North Africa"
+        },
+        {
+          "time": "20:20",
+          "end": "20:40",
+          "title": "Violinist Performance"
+        },
+        {
+          "time": "20:40",
+          "end": "20:50",
+          "title": "W5 Egypt"
+        },
+        {
+          "time": "20:50",
+          "end": "21:00",
+          "title": "W6 Kuwait, Bahrain & Iraq"
+        },
+        {
+          "time": "21:00",
+          "end": "21:10",
+          "title": "Award Category 1"
+        },
+        {
+          "time": "21:10",
+          "end": "21:20",
+          "title": "Award Category 2"
+        },
+        {
+          "time": "21:20",
+          "end": "21:30",
+          "title": "Raffle Draw 2"
         },
         {
           "time": "21:30",
-          "title": "Live entertainment",
-          "text": "Stay for the show."
+          "end": "21:40",
+          "title": "W7 UAE (2025) & Oman"
+        },
+        {
+          "time": "21:40",
+          "end": "21:50",
+          "title": "W8 UAE (2026) & Qatar"
+        },
+        {
+          "time": "21:50",
+          "end": "22:10",
+          "title": "Illusionist Performance"
+        },
+        {
+          "time": "22:10",
+          "end": "22:20",
+          "title": "Award Category 3"
+        },
+        {
+          "time": "22:20",
+          "end": "22:30",
+          "title": "Award Category 4"
+        },
+        {
+          "time": "22:30",
+          "end": "22:40",
+          "title": "W9 KSA – 2025 Winners"
+        },
+        {
+          "time": "22:40",
+          "end": "22:50",
+          "title": "W10 KSA – 2026 Winners"
+        },
+        {
+          "time": "22:50",
+          "end": "23:00",
+          "title": "Award Category 5"
+        },
+        {
+          "time": "23:00",
+          "end": "23:10",
+          "title": "Raffle Draw 3"
+        },
+        {
+          "time": "23:10",
+          "end": "23:15",
+          "title": "Group Photo & Close"
         }
       ]
     }

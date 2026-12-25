@@ -227,7 +227,7 @@ function go(t) {
   document.title = (t === "home" ? "" : cap(t) + " | ") + "RGM FEST 2027";
   sky.run(t === "home");
   if (t === "map") fitMap();
-  if (t === "agenda") dune();
+  if (t === "agenda") agenda(day);
   if (t === "photos") frame();
   if (again) $("s-" + t).scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
 }
@@ -499,11 +499,15 @@ function focusMap(id) {
 
 /* ================= agenda ================= */
 let day = "gala";
+// "18:30" and "19:00" read as "6:30 – 7:00 PM"
+const hour = (t) => `${+t.slice(0, 2) % 12 || 12}${t.slice(2)}`;
+const span = (it) => `${hour(it.time)}${it.end ? " – " + hour(it.end) : ""} ${(it.end || it.time) < "12" ? "AM" : "PM"}`;
 function agenda(id, focus) {
   const s = event.sessions.find((x) => x.id === id) || event.sessions[event.sessions.length - 1];
   if (!s) return;
   day = s.id;
   const on = event.draft ? null : (upNext() || {}).on;
+  $("days").hidden = event.sessions.length < 2; // one session needs no tabs
   $("days").innerHTML = event.sessions.map((x) => `<button type="button" role="tab" id="tab-${x.id}" data-s="${x.id}" aria-selected="${x === s}" aria-controls="sess" tabindex="${x === s ? 0 : -1}">${esc(x.tab)}</button>`).join("");
   $("sess").setAttribute("aria-labelledby", "tab-" + s.id);
   $("sess").innerHTML =
@@ -511,7 +515,7 @@ function agenda(id, focus) {
     s.items
       .map((it, i) => {
         const now = on && on.s === s.id && on.i === i;
-        return `<li class="${it.img ? "" : "plain"}"><div><time datetime="${s.date}T${it.time}">${it.time}</time>${now ? '<span class="now">Now</span>' : ""}<h3>${esc(it.title)}</h3><p>${esc(it.text || "")}</p>${it.place ? `<button class="text" type="button" data-find="${it.place}">Show on the map</button>` : ""}</div>${it.img ? `<img class="thumb" src="assets/${esc(it.img)}.webp" alt="" loading="lazy">` : ""}</li>`;
+        return `<li class="${it.img ? "" : "plain"}"><div><time datetime="${s.date}T${it.time}">${span(it)}</time>${now ? '<span class="now">Now</span>' : ""}<h3>${esc(it.title)}</h3>${it.text ? `<p>${esc(it.text)}</p>` : ""}${it.place ? `<button class="text" type="button" data-find="${it.place}">Show on the map</button>` : ""}</div>${it.img ? `<img class="thumb" src="assets/${esc(it.img)}.webp" alt="" loading="lazy">` : ""}</li>`;
       })
       .join("") +
     "</ol>";
