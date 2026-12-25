@@ -49,12 +49,11 @@
     <div class="app" id="app">
       <canvas id="stars" aria-hidden="true"></canvas>
 
+      <!-- shown only if the guest list cannot be loaded -->
       <section class="welcome" id="welcome" hidden>
         <div class="badge"><img src="assets/badge.webp" alt="RGM FEST 2027" /></div>
-        <h1>Find your place in the Bucketverse</h1>
-        <p>Gala night, 20 April 2027</p>
-        <button class="ask" type="button" data-do="search"><svg class="i"><use href="#i-search" /></svg>What’s your name?</button>
-        <button class="text" type="button" data-do="look">Look around first</button>
+        <h1>The app didn’t load</h1>
+        <p>Check your connection and refresh, or ask at the registration desk.</p>
         <div class="horizon" aria-hidden="true"></div>
       </section>
 
@@ -63,16 +62,11 @@
 
         <section class="screen" id="s-map" aria-label="Map">
           <div class="mapview" id="mapview">
-            <svg id="plan" role="group" aria-label="Map of the foyer and ballroom"><g id="world"></g></svg>
+            <svg id="plan" role="group" aria-label="Map of the ballroom"><g id="world"></g></svg>
           </div>
           <header class="maphead">
             <h1>Map</h1>
-            <div class="chips" id="chips"></div>
           </header>
-          <div class="zoom">
-            <button type="button" data-zoom="1.5" aria-label="Zoom in"><svg class="i"><use href="#i-plus" /></svg></button>
-            <button type="button" data-zoom="0.667" aria-label="Zoom out"><svg class="i"><use href="#i-minus" /></svg></button>
-          </div>
         </section>
 
         <section class="screen" id="s-agenda" aria-label="Agenda">

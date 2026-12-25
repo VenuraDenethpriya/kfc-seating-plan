@@ -167,9 +167,9 @@ $("list").addEventListener("click", (e) => {
   const li = e.target.closest("li");
   if (li) choose(hits[+li.dataset.i]);
 });
-function openSearch() {
+function openSearch(q = "") {
   if ($("sheet").open) $("sheet").close();
-  $("q").value = "";
+  $("q").value = q;
   results();
   $("search").showModal();
   $("q").focus();
@@ -203,12 +203,11 @@ async function choose(g) {
   setTimeout(() => app.classList.remove("arrive"), 1100);
 }
 function enter(to) {
-  $("welcome").hidden = true;
   $("tabs").hidden = $("bar").hidden = false;
   home();
   drawMap();
-  if (location.hash === "#" + to) go(to);
-  else location.hash = to;
+  if (location.hash !== "#" + to) history.replaceState(null, "", "#" + to);
+  go(to);
 }
 
 /* ================= tabs ================= */
@@ -260,8 +259,8 @@ function upNext() {
 }
 function home() {
   $("s-home").innerHTML = `
-    <div class="head"><img src="assets/lettering.webp" alt="RGM FEST 2027" width="95" height="46">${me ? `<button class="me" type="button" data-do="me" aria-label="${esc(me.name)}, my details">${esc(initials(me.name))}</button>` : ""}</div>
-    <div class="hero">
+    <div class="head"><img src="assets/kfc.webp" alt="KFC" width="373" height="113"></div>
+    <div class="hero${me ? "" : " find"}">
       ${
         me
           ? `<div class="badge" id="pass"><img src="assets/badge-blank.webp" alt="Table ${me.table}"><div class="num" aria-hidden="true"><span class="w">TABLE</span><span class="n">${me.table}</span></div></div>
@@ -269,13 +268,28 @@ function home() {
              <p class="yours">Your table number is<b>${me.table}</b></p><p class="hint">${where(me.table)}</p>
              <button class="btn foil" type="button" data-do="route">${icon("map")}Take Me to My Table</button>
              <button class="text again" type="button" data-do="search">Search another name</button>`
-          : `<div class="badge" id="pass"><img src="assets/badge.webp" alt=""></div>
-             <h1>Welcome to <span style="white-space:nowrap">RGM FEST 2027 Gala</span></h1><p>A Bucketverse full of stars</p><p class="hint">Enter your name to find your table.</p>
-             <button class="btn foil" type="button" data-do="search">${icon("search")}Find My Table</button>`
+          : `<div class="badge" id="pass"><img src="assets/badge.webp" alt="RGM FEST 2027"></div>
+             <h1>Welcome to <span style="white-space:nowrap">RGM FEST 2027 Gala</span></h1><p>A Bucketverse full of stars</p>
+             <form id="ask" autocomplete="off" novalidate>
+               <label for="name">Enter your name to find your table.</label>
+               <div class="field">${icon("search")}<input id="name" type="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="First or last name" aria-describedby="asknote"></div>
+               <p id="asknote" role="alert" hidden>Type at least two letters of your name.</p>
+               <button class="btn foil" type="submit">Find My Table</button>
+             </form>`
       }
-    </div>
-    <p class="by">Event by <img src="assets/pangea.webp" alt="Pangea Events"></p>`;
+    </div>`;
 }
+// a full name goes straight to the table; anything else opens the list of matching guests
+$("s-home").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = $("name").value, r = find(q);
+  $("asknote").hidden = !!r;
+  if (!r) return $("name").focus();
+  if (r.length === 1 && norm(q) === r[0].words.join(" ")) return $("name").blur(), choose(r[0]);
+  openSearch(q);
+  if (r.length) $("q").blur();
+});
+$("s-home").addEventListener("input", () => ($("asknote").hidden = true));
 // the pass leans towards the finger
 if (!calm)
   $("s-home").addEventListener("pointermove", (e) => {
@@ -321,10 +335,9 @@ function tableSheet(t) {
 }
 
 /* ================= map: real positions in metres from the 3D venue model, seen facing the stage ================= */
-const HERE = [4.4, -21]; // the seating chart with the QR code
 const DOOR = [8.6, -19.6]; // the star tunnel
 const X = (z) => (z + 30) * 10, Y = (x) => (45 - x) * 10;
-const MW = 402, MH = 545;
+const MW = 402, MH = 394;
 // the 43 gala tables, one line per row from the stage: distance, then positions left and right of the carpet
 const HALL = [
   [32.5, [-23.1, -19.4, -15.9], [-3.9, -0.3, 3.2]],
@@ -349,7 +362,7 @@ function routeTo(t) {
   if (!p) return "";
   // along the red carpet, then in behind the row to the table
   const tx = X(p.z), ty = Y(p.x), aisle = X(-9.6), gap = ty + 16;
-  const pts = [[X(HERE[1]), Y(HERE[0])], [X(DOOR[1]), Y(HERE[0])], [X(DOOR[1]), Y(13.1)], [aisle, Y(13.1)], [aisle, gap], [tx, gap], [tx, ty + 9]];
+  const pts = [[X(DOOR[1]), Y(DOOR[0])], [X(DOOR[1]), Y(13.1)], [aisle, Y(13.1)], [aisle, gap], [tx, gap], [tx, ty + 9]];
   let d = "M" + pts[0];
   for (let i = 1; i < pts.length - 1; i++) {
     const b = pts[i];
@@ -376,19 +389,17 @@ function drawMap() {
     const x = X(p.at[1]), y = Y(p.at[0]);
     return `<g class="pin" data-p="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}"><circle cx="${x}" cy="${y}" r="12"/><svg class="i" x="${x - 7}" y="${y - 7}" width="14" height="14" style="width:14px;height:14px"><use href="#i-${p.icon}"/></svg>${p.id === "stage" ? "" : `<text class="lbl" x="${p.id === "tunnel" ? x - 51 : x}" y="${y + (p.id === "tunnel" ? -26 : 24)}">${esc(p.name.replace("Gold photo", "Photo").replace("Chicken mascot", "Mascot"))}</text>`}</g>`;
   };
-  let g = `<defs><radialGradient id="lamp" cx=".5" cy=".1" r=".95"><stop stop-color="#4a3112"/><stop offset=".55" stop-color="#221a14"/><stop offset="1" stop-color="#161416"/></radialGradient></defs><path class="floor" d="M${X(-27.6)} ${Y(7.8)}H${X(8)}V${Y(-8)}H${X(-27.6)}Z"/><path class="floor" d="M${X(-27.6)} ${Y(43.6)}H${X(8)}V${Y(8.6)}H${X(-27.6)}Z"/>
+  let g = `<defs><radialGradient id="lamp" cx=".5" cy=".1" r=".95"><stop stop-color="#4a3112"/><stop offset=".55" stop-color="#221a14"/><stop offset="1" stop-color="#161416"/></radialGradient></defs><path class="floor" d="M${X(-27.6)} ${Y(43.6)}H${X(8)}V${Y(8.6)}H${X(-27.6)}Z"/>
     <path class="stage-s" d="M${X(-24.5)} ${Y(43)}H${X(5.1)}V${Y(39.5)}Q${X(-9.7)} ${Y(33.7)} ${X(-24.5)} ${Y(39.5)}Z"/>
-    <text class="lbl dim" x="${X(-4)}" y="${Y(34.9)}">Ballroom</text><text class="lbl dim" x="${X(-24.4)}" y="${Y(-6.4)}">Foyer</text>
+    <text class="lbl dim" x="${X(-4)}" y="${Y(34.9)}">Ballroom</text>
     <path class="carpet" d="M${CARPET.map((c) => X(c[1]) + " " + Y(c[0])).join("L")}"/><path class="hoops" d="M${X(-19.6)} ${Y(8.8)}V${Y(13.1)}H${X(-17.2)}"/>
     <rect class="desk" x="${X(-13.6)}" y="${Y(11)}" width="80" height="13" rx="2"/>`;
   g += `<text class="lbl" x="${X(-9.8)}" y="${Y(38.7)}">Stage</text>`;
   for (let t = 1; t <= TABLES.length; t++) if (t !== mine) g += table(t);
   if (r) g += `<path class="route-b" d="${r}"/><path class="route" d="${r}"/>`;
   if (mine) g += table(mine);
-  g += event.places.map(pin).join("");
-  g += `<g><circle cx="${X(HERE[1])}" cy="${Y(HERE[0])}" r="6" fill="#fff"/><circle cx="${X(HERE[1])}" cy="${Y(HERE[0])}" r="3.6" fill="#2f7bff"/><text class="lbl" x="${X(HERE[1])}" y="${Y(HERE[0]) + 18}">You scanned here</text></g>`;
+  g += event.places.filter((p) => ["tunnel", "stage"].includes(p.id)).map(pin).join(""); // the ballroom only, no foyer
   $("world").innerHTML = g;
-  $("chips").innerHTML = (mine ? `<button class="foil" type="button" data-focus="me">My table</button>` : `<button class="foil" type="button" data-do="search">Find my table</button>`) + event.places.map((p) => `<button type="button" data-focus="${p.id}">${esc(p.name)}</button>`).join("");
 }
 const cam = { x: 0, y: 0, k: 1, min: 1, W: 0, H: 0, top: 0, bot: 0, anim: 0, set: false };
 function paint() {
@@ -439,12 +450,7 @@ function focusMap(id) {
     () => {
       fitMap();
       if (id === "me") {
-        const p = seatOf(me.table);
-        if (!p) return;
-        // frame the whole walk, from the seating chart to the table
-        const xs = [X(HERE[1]), X(-9.6), X(p.z)], x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Y(HERE[0]), y2 = Y(p.x);
-        const k = Math.min(cam.W / (x2 - x1 + 70), (cam.H - cam.top - cam.bot) / (Math.abs(y1 - y2) + 100));
-        fly((x1 + x2) / 2, (y1 + y2) / 2, k);
+        fly(MW / 2, MH / 2, cam.min); // the whole ballroom, with the route from the star tunnel
       } else {
         const p = placeOf(id);
         fly(X(p.at[1]), Y(p.at[0]), cam.min * 2.1);
@@ -780,17 +786,12 @@ $("share").onclick = async () => {
 
 /* ================= taps ================= */
 document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-do],[data-place],[data-find],[data-focus],[data-agenda],[data-zoom],[data-photo]");
+  const b = e.target.closest("[data-do],[data-place],[data-find],[data-agenda],[data-photo]");
   if (!b) return;
   const d = b.dataset;
   if (d.place) placeSheet(d.place);
   if (d.find) $("sheet").open && $("sheet").close(), focusMap(d.find);
-  if (d.focus) focusMap(d.focus);
   if (d.agenda) agenda(d.agenda), (location.hash = "agenda");
-  if (d.zoom) {
-    const cx = (cam.W / 2 - cam.x) / cam.k, cy = (cam.top + (cam.H - cam.top - cam.bot) / 2 - cam.y) / cam.k;
-    fly(cx, cy, cam.k * +d.zoom);
-  }
   if (d.photo) {
     const m = mine[+d.photo];
     sheet(`<img class="full" src="${m.url}" alt="Your framed photo"><div class="in"><h2 id="sheet-t" class="sr">My photo</h2><button class="btn foil" type="button" data-do="resend" data-i="${d.photo}">${icon("share")}Save or share</button><button class="text" type="button" data-do="remove" data-i="${d.photo}">Delete this photo</button></div>`);
@@ -798,15 +799,12 @@ document.addEventListener("click", (e) => {
   if (d.do === "search") openSearch();
   if (d.do === "cancel") $("search").close();
   if (d.do === "close") $("sheet").close();
-  if (d.do === "look") enter("home");
   if (d.do === "route") focusMap("me");
   if (d.do === "resend") send(mine[+d.i].blob);
   if (d.do === "remove") {
     $("sheet").close();
     photos("readwrite", (s) => s.delete(mine[+d.i].k)).then(gallery);
   }
-  if (d.do === "me")
-    sheet(`<div class="in bare"><h2 id="sheet-t">${esc(me.name)}</h2><p>${esc([me.market, "Table " + me.table].filter(Boolean).join(", "))}</p><button class="btn foil" type="button" data-do="search">${icon("search")}Search another name</button><button class="text" type="button" data-do="close">Close</button></div>`);
 });
 
 /* ================= start ================= */
@@ -823,9 +821,6 @@ document.addEventListener("click", (e) => {
   } catch (err) {
     console.error(err);
     $("welcome").hidden = false;
-    $("welcome").querySelector("h1").textContent = "The app didn’t load";
-    $("welcome").querySelector("p").textContent = "Check your connection and refresh, or ask at the registration desk.";
-    $("welcome").querySelectorAll("button").forEach((b) => (b.hidden = true));
     return;
   }
   $("adraft").hidden = !event.draft;
@@ -839,7 +834,5 @@ document.addEventListener("click", (e) => {
     if (g.length === 1) me = g[0];
   } catch (e) {}
   const to = location.hash.slice(1);
-  if (me || TABS.includes(to)) return enter(TABS.includes(to) ? to : "home");
-  $("welcome").hidden = false;
-  sky.run(true);
+  enter(TABS.includes(to) ? to : "home");
 })();
