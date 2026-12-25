@@ -20,3 +20,7 @@ Then open http://localhost:5173
 The guests and times in this repo are samples. Do not commit real guest names: this data is public.
 
 The Menu and Photos tabs are switched off. See the note above `TABS` in `app.js` to bring them back.
+
+## Publish
+
+Push changes to `dev`, open a pull request into `main` and merge it with "Create a merge commit". Vercel publishes `main`.
