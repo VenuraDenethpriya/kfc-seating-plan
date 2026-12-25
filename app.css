@@ -62,7 +62,7 @@ a { color: inherit; text-decoration: none; }
 .screen { position: absolute; inset: 0; overflow: hidden auto; overscroll-behavior: contain; padding-bottom: calc(var(--bar) + 26px); visibility: hidden; opacity: 0; transform: translateY(14px); transition: opacity 0.2s, transform 0.35s var(--ease), visibility 0s 0.2s; background: var(--bg); scrollbar-width: none; }
 .screen::-webkit-scrollbar { display: none; }
 .screen.on { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
-#s-home { background: none; }
+#s-home { background: none; display: flex; flex-direction: column; }
 .top { position: relative; padding: calc(var(--top) + 20px) 20px 22px; background: linear-gradient(#2a190b, var(--bg)); }
 .top::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--top) + 92px); background: #8a6224; opacity: 0.34; }
 .art-a::before { -webkit-mask: url(assets/skyline-a.webp) right bottom/118% auto no-repeat; mask: url(assets/skyline-a.webp) right bottom/118% auto no-repeat; }
@@ -82,7 +82,7 @@ h2 { font-size: 23px; line-height: 1.2; font-weight: 700; }
 .head { position: relative; display: flex; align-items: center; justify-content: space-between; padding: var(--top) 20px 0; z-index: 1; }
 .head img { height: 46px; width: auto; }
 .me { width: 46px; height: 44px; clip-path: url(#bucket); background: var(--foil); color: #17110a; font-weight: 700; font-size: 16px; }
-.hero { position: relative; padding: 4px 20px 26px; text-align: center; }
+.hero { position: relative; margin: auto 0; padding: 4px 20px 26px; text-align: center; }
 .hero .badge { width: min(80%, 40dvh, 330px); margin: 6px auto 0; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease-out; }
 .arrive .hero .badge { animation: land 0.95s cubic-bezier(0.2, 1.25, 0.35, 1) both; }
 @keyframes land { from { transform: scale(0.05); opacity: 0; } 40% { opacity: 1; } }
@@ -92,20 +92,10 @@ h2 { font-size: 23px; line-height: 1.2; font-weight: 700; }
 .num .n { font-size: 112cqh; letter-spacing: -0.03em; }
 .hero h1 { margin-top: 18px; font-size: 30px; line-height: 1.1; font-weight: 700; }
 .hero p { margin: 6px auto 18px; color: #d3cbbf; max-width: 21em; }
-.body { background: var(--bg); border-radius: 26px 26px 0 0; padding: 26px 0 8px; }
-.body > h2 { padding: 0 20px; }
-.next { display: grid; grid-template-columns: 1fr 104px; gap: 14px; align-items: center; margin: 12px 20px 32px; padding: 16px 14px 16px 18px; border-radius: 20px; background: var(--card); text-align: left; width: calc(100% - 40px); }
-.next time { color: var(--lit); font-weight: 700; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.next b { display: block; margin-top: 4px; font-size: 19px; font-weight: 600; line-height: 1.2; }
-.next small { display: block; margin-top: 3px; color: var(--mute); font-size: 15px; line-height: 1.35; }
-.next img { width: 104px; height: 97px; object-fit: cover; clip-path: url(#bucket); }
-.rail { display: flex; gap: 12px; overflow: auto hidden; scroll-snap-type: x mandatory; scroll-padding: 20px; padding: 12px 20px 32px; scrollbar-width: none; }
-.rail::-webkit-scrollbar { display: none; }
-.spot { position: relative; flex: 0 0 62%; max-width: 250px; aspect-ratio: 4/5; border-radius: 20px; overflow: hidden; scroll-snap-align: start; text-align: left; background: var(--card); }
-.spot img { width: 100%; height: 100%; object-fit: cover; }
-.spot span { position: absolute; inset: auto 0 0; padding: 60px 16px 15px; background: linear-gradient(transparent, rgba(8, 7, 7, 0.94) 58%); }
-.spot b { display: block; font-size: 19px; font-weight: 600; line-height: 1.2; }
-.spot small { display: block; font-size: 15px; color: #d0cbc4; line-height: 1.3; margin-top: 2px; }
+.hero .hint { margin: 0 auto 12px; color: var(--ink); font-weight: 500; }
+.hero .again { margin-top: 6px; font-size: 16px; }
+.hero .yours { margin: 10px auto 8px; }
+.hero .yours b { display: block; color: var(--lit); font-size: 52px; line-height: 1.05; font-weight: 700; }
 .invite { position: relative; display: block; margin: 0 20px; padding: 22px 128px 22px 20px; border-radius: 20px; background: linear-gradient(100deg, #b30020, #d90029); font-size: 21px; line-height: 1.18; font-weight: 700; overflow: hidden; }
 .invite small { display: block; margin-top: 5px; font-size: 15px; font-weight: 500; line-height: 1.3; }
 .invite::after { content: ""; position: absolute; right: 14px; top: 50%; width: 100px; height: 93px; margin-top: -46px; background: url(assets/p-photobooth.webp) center/118%; clip-path: url(#bucket); }
@@ -255,6 +245,7 @@ dialog::backdrop { background: rgba(5, 4, 4, 0.66); animation: fade 0.2s; }
 }
 @media (max-height: 640px) {
   .hero h1 { font-size: 26px; }
+  .hero .badge { width: min(80%, 32dvh, 330px); }
   .welcome { padding-bottom: 12dvh; }
 }
 @media (prefers-reduced-motion: reduce) {

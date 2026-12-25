@@ -259,27 +259,22 @@ function upNext() {
   return g && { label: "First up at the gala", s: g.id, i: 0, it: g.items[0] };
 }
 function home() {
-  const n = upNext();
   $("s-home").innerHTML = `
     <div class="head"><img src="assets/lettering.webp" alt="RGM FEST 2027" width="95" height="46">${me ? `<button class="me" type="button" data-do="me" aria-label="${esc(me.name)}, my details">${esc(initials(me.name))}</button>` : ""}</div>
     <div class="hero">
       ${
         me
           ? `<div class="badge" id="pass"><img src="assets/badge-blank.webp" alt="Table ${me.table}"><div class="num" aria-hidden="true"><span class="w">TABLE</span><span class="n">${me.table}</span></div></div>
-             <h1>Welcome, ${esc(me.name.split(" ")[0])}</h1><p>${where(me.table)}</p>
-             <button class="btn foil" type="button" data-do="route">${icon("map")}Take me to my table</button>`
+             <h1><span style="white-space:nowrap">Welcome to the Gala,</span> ${esc(me.name.split(" ")[0])}!</h1>
+             <p class="yours">Your table number is<b>${me.table}</b></p><p class="hint">${where(me.table)}</p>
+             <button class="btn foil" type="button" data-do="route">${icon("map")}Take Me to My Table</button>
+             <button class="text again" type="button" data-do="search">Search another name</button>`
           : `<div class="badge" id="pass"><img src="assets/badge.webp" alt=""></div>
-             <h1>Welcome to the Bucketverse</h1><p>Find your name to see your table.</p>
-             <button class="btn foil" type="button" data-do="search">${icon("search")}Find my table</button>`
+             <h1>Welcome to <span style="white-space:nowrap">RGM FEST 2027 Gala</span></h1><p>A Bucketverse full of stars</p><p class="hint">Enter your name to find your table.</p>
+             <button class="btn foil" type="button" data-do="search">${icon("search")}Find My Table</button>`
       }
     </div>
-    <div class="body">
-      ${n ? `<h2>${n.label}</h2><button class="next" type="button" data-agenda="${n.s}"><span><time>${n.it.time}</time><b>${esc(n.it.title)}</b><small>${esc(n.it.text || "")}</small></span>${n.it.img ? `<img src="assets/${esc(n.it.img)}.webp" alt="">` : ""}</button>` : ""}
-      <h2>Don’t miss at the gala</h2>
-      <div class="rail">${event.places.filter((p) => p.id !== "stage").map((p) => `<button class="spot" type="button" data-place="${p.id}"><img src="assets/${p.img}.webp" alt="" loading="lazy"><span><b>${esc(p.name)}</b><small>${esc(p.short)}</small></span></button>`).join("")}</div>
-      ${/* <a class="invite" href="#photos">Put yourself in the golden bucket<small>Make your own RGM FEST photo</small></a> */ ""}
-      <p class="by">Event by <img src="assets/pangea.webp" alt="Pangea Events"></p>
-    </div>`;
+    <p class="by">Event by <img src="assets/pangea.webp" alt="Pangea Events"></p>`;
 }
 // the pass leans towards the finger
 if (!calm)
@@ -334,10 +329,10 @@ const DOOR = [8.6, -19.1];
 const X = (z) => (z + 30) * 10, Y = (x) => (45 - x) * 10;
 const MW = 402, MH = 545;
 const seatOf = (t) => (t >= 1 && t <= 30 ? { r: Math.floor((t - 1) / 6), c: (t - 1) % 6 } : null);
-const ROWNAME = ["Front row", "Second row", "Middle row", "Fourth row", "Back row"];
+const ROWNAME = ["First row", "Second row", "Third row", "Fourth row", "Fifth row"];
 function where(t) {
   const p = seatOf(t);
-  return p ? `${ROWNAME[p.r]}, on your ${p.c < 3 ? "left" : "right"} as you face the stage.` : "Our team at the registration desk will show you the way.";
+  return p ? `${ROWNAME[p.r]} from the stage, on your ${p.c < 3 ? "left" : "right"}.` : "Our team at the registration desk will show you the way.";
 }
 function routeTo(t) {
   const p = seatOf(t);
