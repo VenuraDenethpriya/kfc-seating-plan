@@ -321,24 +321,35 @@ function tableSheet(t) {
 }
 
 /* ================= map: real positions in metres from the 3D venue model, seen facing the stage ================= */
-const ROWS = [32.4, 28, 23.7, 19.3, 15]; // nearest the stage first
-const COLS = [-22.9, -17.7, -12.4, -5.4, -0.1, 5.1]; // left to right
-const AISLE = [-20.3, -15.05, -8.9, -8.9, -2.75, 2.5]; // the walkway beside each column
 const HERE = [4.4, -21]; // the seating chart with the QR code
-const DOOR = [8.6, -19.1];
+const DOOR = [8.6, -19.6]; // the star tunnel
 const X = (z) => (z + 30) * 10, Y = (x) => (45 - x) * 10;
 const MW = 402, MH = 545;
-const seatOf = (t) => (t >= 1 && t <= 30 ? { r: Math.floor((t - 1) / 6), c: (t - 1) % 6 } : null);
-const ROWNAME = ["First row", "Second row", "Third row", "Fourth row", "Fifth row"];
+// the 43 gala tables, one line per row from the stage: distance, then positions left and right of the carpet
+const HALL = [
+  [32.5, [-23.1, -19.4, -15.9], [-3.9, -0.3, 3.2]],
+  [29.2, [-24.5, -21.1, -17.5, -14], [-5.4, -2, 1.7, 5.1]],
+  [26, [-23.1, -19.4, -15.9], [-3.9, -0.3, 3.2]],
+  [22.8, [-24.5, -21.1, -17.5, -14], [-5.4, -2, 1.7, 5.1]],
+  [19.5, [-23.1, -19.4, -15.9], [-6.5, -3, 0.5, 4]],
+  [16.3, [-24.5, -21.1, -17.5, -14], [-5.7, -2.2, 1.4, 5]],
+];
+// numbered left to right, row by row from the stage, as on the seating chart
+const TABLES = HALL.flatMap(([x, l, r], row) => [...l.map((z) => ({ x, z, row, side: "left" })), ...r.map((z) => ({ x, z, row, side: "right" }))]);
+const SEATS = 7; // at each table
+const seatOf = (t) => TABLES[t - 1] || null;
+const ROWNAME = ["First row", "Second row", "Third row", "Fourth row", "Fifth row", "Sixth row"];
+const CARPET = [[8.4, -19.6], [13.1, -19.6], [13.1, -11.1], [14.8, -9.6], [31.7, -9.6], [34.4, -12.6], [35.3, -18.9]]; // door to stage
 function where(t) {
   const p = seatOf(t);
-  return p ? `${ROWNAME[p.r]} from the stage, on your ${p.c < 3 ? "left" : "right"}.` : "Our team at the registration desk will show you the way.";
+  return p ? `${ROWNAME[p.row]} from the stage, on your ${p.side}.` : "Our team at the registration desk will show you the way.";
 }
 function routeTo(t) {
   const p = seatOf(t);
   if (!p) return "";
-  const tx = X(COLS[p.c]), ty = Y(ROWS[p.r]), a = X(AISLE[p.c]), hall = Y(12);
-  const pts = [[X(HERE[1]), Y(HERE[0])], [X(DOOR[1]), Y(HERE[0])], [X(DOOR[1]), hall], [a, hall], [a, ty], [tx + (a < tx ? -19 : 19), ty]];
+  // along the red carpet, then in behind the row to the table
+  const tx = X(p.z), ty = Y(p.x), aisle = X(-9.6), gap = ty + 16;
+  const pts = [[X(HERE[1]), Y(HERE[0])], [X(DOOR[1]), Y(HERE[0])], [X(DOOR[1]), Y(13.1)], [aisle, Y(13.1)], [aisle, gap], [tx, gap], [tx, ty + 9]];
   let d = "M" + pts[0];
   for (let i = 1; i < pts.length - 1; i++) {
     const b = pts[i];
@@ -353,24 +364,25 @@ function routeTo(t) {
 function drawMap() {
   const mine = me && seatOf(me.table) ? me.table : 0, r = mine ? routeTo(mine) : "";
   const table = (t) => {
-    const p = seatOf(t), x = X(COLS[p.c]), y = Y(ROWS[p.r]), on = t === mine;
+    const p = seatOf(t), x = X(p.z), y = Y(p.x), on = t === mine;
     let chairs = "";
-    for (let i = 0; i < 10; i++) {
-      const a = (i * Math.PI) / 5;
-      chairs += `<circle class="seat" cx="${(x + Math.cos(a) * 15.6).toFixed(1)}" cy="${(y + Math.sin(a) * 15.6).toFixed(1)}" r="2.3"/>`;
+    for (let i = 0; i < SEATS; i++) {
+      const a = (i * 2 * Math.PI) / SEATS - Math.PI / 2;
+      chairs += `<circle class="seat" cx="${(x + Math.cos(a) * 11.8).toFixed(1)}" cy="${(y + Math.sin(a) * 11.8).toFixed(1)}" r="2.1"/>`;
     }
-    return `<g class="t${on ? " on" : ""}" data-t="${t}">${on ? `<circle class="halo" cx="${x}" cy="${y}" r="17"/>` : ""}<circle cx="${x}" cy="${y}" r="20" fill="transparent"/>${chairs}<circle class="top0" cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y + 0.4}">${t}</text></g>`;
+    return `<g class="t${on ? " on" : ""}" data-t="${t}">${on ? `<circle class="halo" cx="${x}" cy="${y}" r="13"/>` : ""}<circle cx="${x}" cy="${y}" r="15" fill="transparent"/>${chairs}<circle class="top0" cx="${x}" cy="${y}" r="9.2"/><text x="${x}" y="${y + 0.4}">${t}</text></g>`;
   };
   const pin = (p) => {
     const x = X(p.at[1]), y = Y(p.at[0]);
-    return `<g class="pin" data-p="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}"><circle cx="${x}" cy="${y}" r="12"/><svg class="i" x="${x - 7}" y="${y - 7}" width="14" height="14" style="width:14px;height:14px"><use href="#i-${p.icon}"/></svg>${p.id === "stage" ? "" : `<text class="lbl" x="${p.id === "tunnel" ? x + 50 : x}" y="${y + (p.id === "tunnel" ? -14 : 24)}">${esc(p.name.replace("Gold photo", "Photo").replace("Chicken mascot", "Mascot"))}</text>`}</g>`;
+    return `<g class="pin" data-p="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}"><circle cx="${x}" cy="${y}" r="12"/><svg class="i" x="${x - 7}" y="${y - 7}" width="14" height="14" style="width:14px;height:14px"><use href="#i-${p.icon}"/></svg>${p.id === "stage" ? "" : `<text class="lbl" x="${p.id === "tunnel" ? x - 51 : x}" y="${y + (p.id === "tunnel" ? -26 : 24)}">${esc(p.name.replace("Gold photo", "Photo").replace("Chicken mascot", "Mascot"))}</text>`}</g>`;
   };
   let g = `<defs><radialGradient id="lamp" cx=".5" cy=".1" r=".95"><stop stop-color="#4a3112"/><stop offset=".55" stop-color="#221a14"/><stop offset="1" stop-color="#161416"/></radialGradient></defs><path class="floor" d="M${X(-27.6)} ${Y(7.8)}H${X(8)}V${Y(-8)}H${X(-27.6)}Z"/><path class="floor" d="M${X(-27.6)} ${Y(43.6)}H${X(8)}V${Y(8.6)}H${X(-27.6)}Z"/>
-    <path class="stage-s" d="M${X(-25)} ${Y(38)}V${Y(41.6)}Q${X(-9.8)} ${Y(44.4)} ${X(5.4)} ${Y(41.6)}V${Y(38)}Z"/>
-    <text class="lbl dim" x="${X(-9.8)}" y="${Y(35.6)}">Ballroom</text><text class="lbl dim" x="${X(-24.4)}" y="${Y(-6.4)}">Foyer</text>
-    <path d="M${X(-21)} ${Y(8.2)}H${X(-17.2)}" stroke="#a11226" stroke-width="7"/>`;
+    <path class="stage-s" d="M${X(-24.5)} ${Y(43)}H${X(5.1)}V${Y(39.5)}Q${X(-9.7)} ${Y(33.7)} ${X(-24.5)} ${Y(39.5)}Z"/>
+    <text class="lbl dim" x="${X(-4)}" y="${Y(34.9)}">Ballroom</text><text class="lbl dim" x="${X(-24.4)}" y="${Y(-6.4)}">Foyer</text>
+    <path class="carpet" d="M${CARPET.map((c) => X(c[1]) + " " + Y(c[0])).join("L")}"/><path class="hoops" d="M${X(-19.6)} ${Y(8.8)}V${Y(13.1)}H${X(-17.2)}"/>
+    <rect class="desk" x="${X(-13.6)}" y="${Y(11)}" width="80" height="13" rx="2"/>`;
   g += `<text class="lbl" x="${X(-9.8)}" y="${Y(38.7)}">Stage</text>`;
-  for (let t = 1; t <= 30; t++) if (t !== mine) g += table(t);
+  for (let t = 1; t <= TABLES.length; t++) if (t !== mine) g += table(t);
   if (r) g += `<path class="route-b" d="${r}"/><path class="route" d="${r}"/>`;
   if (mine) g += table(mine);
   g += event.places.map(pin).join("");
@@ -430,8 +442,8 @@ function focusMap(id) {
         const p = seatOf(me.table);
         if (!p) return;
         // frame the whole walk, from the seating chart to the table
-        const x1 = X(HERE[1]), y1 = Y(HERE[0]), x2 = X(COLS[p.c]), y2 = Y(ROWS[p.r]);
-        const k = Math.min(cam.W / (Math.abs(x1 - x2) + 110), (cam.H - cam.top - cam.bot) / (Math.abs(y1 - y2) + 100));
+        const xs = [X(HERE[1]), X(-9.6), X(p.z)], x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Y(HERE[0]), y2 = Y(p.x);
+        const k = Math.min(cam.W / (x2 - x1 + 70), (cam.H - cam.top - cam.bot) / (Math.abs(y1 - y2) + 100));
         fly((x1 + x2) / 2, (y1 + y2) / 2, k);
       } else {
         const p = placeOf(id);

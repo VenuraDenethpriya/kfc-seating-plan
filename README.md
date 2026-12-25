@@ -14,7 +14,7 @@ Then open http://localhost:5173
 
 ## Change the content
 
-- `data/guests.csv`: guest list with the columns Name, Market, Table (tables 1 to 30)
+- `data/guests.csv`: guest list with the columns Name, Market, Table (tables 1 to 43)
 - `data/event.json`: agenda and places on the map. Set `draft` to `false` when the times are confirmed.
 
 The guests and times in this repo are samples. Do not commit real guest names: this data is public.
